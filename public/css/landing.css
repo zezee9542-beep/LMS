@@ -1,0 +1,94 @@
+:root {
+    --brand-blue: #0058FF;
+    --brand-gradient: linear-gradient(135deg, #0058FF 0%, #00C2FF 100%);
+    --card-border: 1px solid rgba(0, 88, 255, 0.2);
+    --card-shadow: 0 10px 30px -10px rgba(0, 88, 255, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.bg-brand {
+    background-color: var(--brand-blue) !important;
+}
+
+.text-brand {
+    color: var(--brand-blue) !important;
+}
+
+.bg-brand-gradient {
+    background: var(--brand-gradient) !important;
+}
+
+/* Specific Card Styles */
+.card-task, .card-class, .card-material {
+    width: 183px !important;
+    height: 102px !important;
+    border: var(--card-border) !important;
+    border-radius: 12px !important;
+    background: #FFFFFF !important;
+    padding: 15px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    transition: all 0.3s ease !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.card-popular {
+    width: 371px !important;
+    height: 447px !important;
+    border: var(--card-border) !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    padding: 30px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.card-task:hover, .card-class:hover, .card-material:hover, .card-popular:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 35px -5px rgba(0, 88, 255, 0.25) !important;
+    border-color: rgba(0, 88, 255, 0.5) !important;
+}
+
+.icon-box {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+}
+
+.buku-img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    margin-top: auto;
+}
+
+.btn-brand {
+    background: var(--brand-gradient);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-brand:hover {
+    opacity: 0.9;
+}
+
+/* Thin blue border for ALL cards */
+[class*="card-"] {
+    border: 1px solid rgba(0, 88, 255, 0.15) !important;
+}
