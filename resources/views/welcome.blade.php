@@ -158,7 +158,7 @@
                 <nav
                     class="hidden md:flex w-[410px] h-[50px] bg-white/10 border border-white/40 rounded-[12px] justify-between items-center px-6 backdrop-blur-xl shadow-sm">
                     <a href="#" class="text-white text-[15px] font-normal">Beranda</a>
-                    <a href="#" class="text-white text-[15px] font-normal">Leaderboard</a>
+                    <a href="{{ route('leaderboard') }}" class="text-white text-[15px] font-normal">Leaderboard</a>
                     <a href="#" class="text-white text-[15px] font-normal">Kelas</a>
                     <a href="#" class="text-white text-[15px] font-normal">E-learning</a>
                 </nav>
