@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -47,15 +48,22 @@
 <body class="font-sans antialiased text-white flex min-h-screen">
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="sidebar-bg w-[260px] min-h-screen flex flex-col py-12 px-6 transition-all duration-300 relative overflow-hidden">
+    <aside id="sidebar" class="sidebar-bg w-[260px] min-h-screen flex flex-col py-12 px-6 transition-all duration-300 relative">
         
         <!-- Logo Area -->
-        <div id="logoArea" class="mb-14 px-2">
-            <h1 class="text-[36px] font-medium leading-none tracking-tight mb-2 flex items-center gap-2">
-                <span id="logoE" class="hidden text-[32px] font-bold">E</span>
-                <span class="sidebar-text">EduClass</span>
-            </h1>
-            <h2 class="sidebar-text text-[22px] font-light leading-none tracking-tight">Guru Dashboard</h2>
+        <div id="logoArea" class="mb-14 px-2 flex justify-between items-start">
+            <div class="flex-1">
+                <h1 class="text-[36px] font-medium leading-none tracking-tight mb-2 flex items-center gap-2">
+                    <span id="logoE" class="hidden text-[32px] font-bold">E</span>
+                    <span class="sidebar-text">EduClass</span>
+                </h1>
+                <h2 class="sidebar-text text-[22px] font-light leading-none tracking-tight">Guru Dashboard</h2>
+            </div>
+
+            <button id="sidebarToggle" class="text-white hover:bg-white/20 p-1.5 rounded-lg transition-colors cursor-pointer shrink-0 mt-1">
+                <!-- Left Chevron by default (Open state) -->
+                <svg id="toggleIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
         </div>
 
         <!-- Menu Navigation -->
@@ -66,12 +74,12 @@
                 <span class="sidebar-text">Dashboard</span>
             </a>
 
-            <a href="#" class="{{ request()->routeIs('guru.materi') ? 'active-menu' : 'menu-item' }} flex items-center gap-4 px-4 py-3 rounded-xl text-[17px] font-light text-white transition-all">
+            <a href="{{ route('guru.materi') }}" class="{{ request()->routeIs('guru.materi') ? 'active-menu' : 'menu-item' }} flex items-center gap-4 px-4 py-3 rounded-xl text-[17px] font-light text-white transition-all">
                 <img src="{{ asset('img/mater.svg') }}" alt="Materi Pembelajaran" class="w-6 h-6 object-contain shrink-0">
                 <span class="sidebar-text">Materi Pembelajaran</span>
             </a>
 
-            <a href="#" class="{{ request()->routeIs('guru.absensi') ? 'active-menu' : 'menu-item' }} flex items-center gap-4 px-4 py-3 rounded-xl text-[17px] font-light text-white transition-all">
+            <a href="{{ route('guru.absensi') }}" class="{{ request()->routeIs('guru.absensi') ? 'active-menu' : 'menu-item' }} flex items-center gap-4 px-4 py-3 rounded-xl text-[17px] font-light text-white transition-all">
                 <img src="{{ asset('img/absen.svg') }}" alt="Absensi Digital" class="w-6 h-6 object-contain shrink-0">
                 <span class="sidebar-text">Absensi Digital</span>
             </a>
@@ -159,6 +167,21 @@
                         item.classList.toggle('px-4');
                         item.classList.toggle('justify-center');
                     });
+
+                    // Update toggle icon
+                    const toggleIconPath = document.querySelector('#toggleIcon path');
+                    if (sidebar.classList.contains('w-[90px]')) {
+                        // is closed (points right)
+                        toggleIconPath.setAttribute('d', 'M9 5l7 7-7 7');
+                        // Center the button in closed state
+                        document.getElementById('logoArea').classList.replace('px-2', 'px-0');
+                        document.getElementById('logoArea').classList.replace('justify-between', 'justify-center');
+                    } else {
+                        // is open (points left)
+                        toggleIconPath.setAttribute('d', 'M15 19l-7-7 7-7');
+                        document.getElementById('logoArea').classList.replace('px-0', 'px-2');
+                        document.getElementById('logoArea').classList.replace('justify-center', 'justify-between');
+                    }
                 });
             }
         });

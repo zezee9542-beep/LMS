@@ -1,9 +1,11 @@
 @extends('layouts.guru')
 
 @section('title', 'Dashboard Utama')
+@section('header_title', 'Dashboard Utama')
+@section('header_subtitle', 'Selamat Pagi, Pak Andi')
 
 @section('content')
-<div class="px-10 mt-2 mb-10 w-full max-w-[1200px]">
+<div x-data="{ showUploadModal: false }" class="px-8 mt-6 mb-12 w-full relative z-10">
     
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         
@@ -146,7 +148,7 @@
             <h3 class="text-[24px] font-normal text-black tracking-tighter mb-4">Akses Cepat</h3>
             
             <div class="flex flex-col gap-3">
-                <a href="#" class="flex items-center justify-between border border-gray-200 rounded-[12px] px-5 py-2.5 hover:bg-gray-50 transition-colors">
+                <a href="#" @click.prevent="showUploadModal = true" class="flex items-center justify-between border border-gray-200 rounded-[12px] px-5 py-2.5 hover:bg-gray-50 transition-colors">
                     <div class="flex items-center gap-4">
                         <img src="{{ asset('img/upload.svg') }}" alt="Upload Materi" class="w-6 h-6 object-contain">
                         <span class="text-[15px] font-normal text-black">Upload Materi</span>
@@ -154,7 +156,7 @@
                     <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
                 </a>
 
-                <a href="#" class="flex items-center justify-between border border-gray-200 rounded-[12px] px-5 py-2.5 hover:bg-gray-50 transition-colors">
+                <a href="#" @click.prevent="showUploadModal = true" class="flex items-center justify-between border border-gray-200 rounded-[12px] px-5 py-2.5 hover:bg-gray-50 transition-colors">
                     <div class="flex items-center gap-4">
                         <img src="{{ asset('img/input.svg') }}" alt="Input Materi" class="w-6 h-6 object-contain">
                         <span class="text-[15px] font-normal text-black">Input Materi</span>
@@ -220,7 +222,81 @@
             </div>
         </div>
 
+        <!-- Bantuan Guru -->
+        <div class="bg-[#8FAED3] rounded-[16px] shadow-[0_4px_20px_rgba(0,0,0,0.05)] p-6 relative overflow-hidden flex flex-col justify-center min-h-[200px]">
+            <h3 class="text-[34px] font-normal text-white tracking-tight leading-none mb-2 relative z-10">Bantuan Guru</h3>
+            <p class="text-[16px] text-white font-normal leading-snug relative z-10">Ada masalah teknis dengan portal?<br>Tim IT kami siap membantu Anda</p>
+            <div class="mt-5 relative z-10">
+                <a href="#" class="bg-[#1C3A6E] text-white px-6 py-2.5 rounded-[8px] text-[16px] font-normal inline-block hover:bg-[#152e5a] transition-colors">Hubungi Support</a>
+            </div>
+            
+            <!-- Background Icon -->
+            <img src="{{ asset('img/services.svg') }}" alt="Services" class="absolute -right-12 -bottom-10 w-[260px] h-[260px] object-contain z-0 pointer-events-none">
+        </div>
+
     </div>
 
+    </div>
+
+    <!-- Upload Materi Modal -->
+    <div x-show="showUploadModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div x-show="showUploadModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm transition-opacity" @click="showUploadModal = false" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div x-show="showUploadModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="inline-block align-bottom bg-white rounded-[20px] text-left overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.1)] transform transition-all sm:my-8 sm:align-middle sm:max-w-xl w-full border border-gray-100">
+                <div class="bg-white px-8 py-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-[20px] leading-6 font-semibold text-gray-900" id="modal-title">Upload Materi Cepat</h3>
+                        <button @click="showUploadModal = false" class="text-gray-400 hover:text-gray-500 transition-colors">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    <div class="mt-2 flex flex-col gap-4">
+                        <div>
+                            <label class="block text-[13px] font-medium text-gray-700 mb-1">Judul Materi</label>
+                            <input type="text" class="w-full border border-gray-300 rounded-[8px] px-3.5 py-2.5 text-[14px] focus:outline-none focus:border-[#1C3A6E] focus:ring-1 focus:ring-[#1C3A6E]" placeholder="Ketik judul materi...">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[13px] font-medium text-gray-700 mb-1">Pilih Kelas</label>
+                                <select class="w-full border border-gray-300 rounded-[8px] px-3.5 py-2.5 text-[14px] focus:outline-none focus:border-[#1C3A6E] focus:ring-1 focus:ring-[#1C3A6E]">
+                                    <option>Pilih Kelas</option>
+                                    <option>X IPA 1</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[13px] font-medium text-gray-700 mb-1">Pilih Mapel</label>
+                                <select class="w-full border border-gray-300 rounded-[8px] px-3.5 py-2.5 text-[14px] focus:outline-none focus:border-[#1C3A6E] focus:ring-1 focus:ring-[#1C3A6E]">
+                                    <option>Pilih Mapel</option>
+                                    <option>Matematika</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[13px] font-medium text-gray-700 mb-1">Upload File</label>
+                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md hover:border-[#1C3A6E] transition-colors cursor-pointer bg-gray-50">
+                                <div class="space-y-1 text-center">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    <div class="flex text-sm text-gray-600 justify-center">
+                                        <label class="relative cursor-pointer bg-white rounded-md font-medium text-[#1C3A6E] hover:text-[#152e5a] focus-within:outline-none">
+                                            <span>Pilih file</span>
+                                            <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                                        </label>
+                                    </div>
+                                    <p class="text-xs text-gray-500">Maks 10MB</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-8 py-4 sm:flex sm:flex-row-reverse border-t border-gray-100">
+                    <button type="button" @click="showUploadModal = false" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#1C3A6E] text-base font-medium text-white hover:bg-[#152e5a] focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">Upload Sekarang</button>
+                    <button type="button" @click="showUploadModal = false" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection

@@ -21,7 +21,12 @@ Route::prefix('guru')->name('guru.')->group(function () {
     })->name('dashboard');
     
     // Teman Backend Anda bisa menambahkan rute lain di sini nantinya.
-    // Contoh:
-    // Route::get('/materi', [MateriController::class, 'index'])->name('materi');
-    // Route::get('/absensi', [AbsensiController::class, 'index'])->name('absensi');
+    Route::get('/materi', function () {
+        return view('guru.materi');
+    })->name('materi');
+
+    // Route for Absensi Digital
+    Route::get('/absensi', function () {
+        return view('guru.absensi');
+    })->name('absensi');
 });

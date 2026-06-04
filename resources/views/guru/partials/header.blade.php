@@ -1,8 +1,5 @@
-<header class="w-full bg-[#E9F2FF] px-10 pt-12 pb-6 flex justify-between items-start transition-all duration-300">
+<header class="w-full bg-[#E9F2FF] px-6 pt-12 pb-6 flex justify-between items-start transition-all duration-300">
     <div class="flex items-start gap-5">
-        <button id="sidebarToggle" class="mt-0.5 text-[#173A6B] hover:bg-[#D1E4FF] p-1.5 rounded-lg transition-colors cursor-pointer shrink-0">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
         <div>
             <h2 class="text-[26px] font-medium text-[#173A6B] tracking-tight leading-none">@yield('header_title', 'Dashboard Utama')</h2>
             <p class="text-[14px] text-gray-700 font-light mt-2">@yield('header_subtitle', 'Selamat Pagi, Pak Andi')</p>
